@@ -3,7 +3,7 @@ title: "Lição 8 - Criar e integrar o PR do recurso"
 description: "Revise em conjunto a filtragem, as instruções, a atualização da skill, o perfil de QA e os testes; depois, crie um PR e use o Agent Merge."
 authors:
   - geektrainer
-lastUpdated: 2026-09-17
+lastUpdated: 2026-10-22
 ---
 
 A implementação da filtragem, as atualizações de instruções e da skill, o perfil de garantia de qualidade (QA) e os testes estão salvos em uma única branch. É hora de revisá-los em conjunto e abrir um pull request. Você mesmo fez o merge do pull request (PR) de avaliações por estrelas; desta vez, permitirá que o **Agent Merge** gerencie o processo.
@@ -14,8 +14,8 @@ A implementação da filtragem, as atualizações de instruções e da skill, o 
 Nesta lição, você vai:
 
 - aprender o que é o Agent Merge e como ele automatiza o ciclo de vida do merge.
-- examinar o PR completo do recurso e as evidências de verificação.
-- autorizar o Agent Merge somente após a revisão e confirmar que o PR foi integrado.
+- inspecionar o PR completo do recurso e as evidências de verificação.
+- autorizar o Agent Merge somente depois da revisão e confirmar se o PR foi integrado.
 
 ## Cenário
 
@@ -23,9 +23,9 @@ Ao longo do fluxo de filtragem, você usou o Copilot para planejar, implementar 
 
 ## Apresentação do Agent Merge
 
-O **Agent Merge** automatiza o trabalho restante necessário para integrar um pull request no aplicativo GitHub Copilot. Quando você o habilita, a sessão do aplicativo lê o pull request, resolve o que estiver bloqueando o merge, como verificações de integração contínua (CI) com falha, comentários de revisão e a necessidade de rebase, e faz o merge assim que o GitHub permite. Ele é executado em segundo plano, continua funcionando após reinicializações do aplicativo e é desativado automaticamente quando o pull request é integrado.
+O **Agent Merge** automatiza o trabalho restante necessário para integrar um pull request no aplicativo GitHub Copilot. Quando você o habilita, a sessão do aplicativo lê o pull request, resolve o que estiver bloqueando o merge — corrige verificações de integração contínua (CI) com falha, responde aos comentários de revisão e faz rebase quando necessário — e faz o merge assim que o GitHub permite. Ele é executado em segundo plano, continua funcionando após reinicializações do aplicativo e é desativado automaticamente quando o pull request é integrado.
 
-Até aqui, você selecionou **Merge pull request** por conta própria. O Agent Merge pode assumir essa responsabilidade, mas sua capacidade de editar código e fazer merge ainda exige autorização explícita. Revise as ações permitidas e o trabalho antes de conceder permissão de merge.
+Até aqui, você selecionou **Merge pull request** por conta própria. O Agent Merge pode assumir essa responsabilidade, mas sua capacidade de editar código e fazer merge ainda exige sua autorização explícita. Revise as ações permitidas e o trabalho antes de conceder permissão de merge.
 
 ## Usar o Agent Merge para gerenciar o PR
 
@@ -33,8 +33,8 @@ Com todo o código criado e revisado, vamos permitir que o Agent Merge gerencie 
 
 1. Use o seletor de agentes para selecionar **Default agent**.
 2. Selecione o menu suspenso ao lado de **Create PR**.
-3. Selecione **Agent merge**. O botão mudará para **Agent merge**.
-4. Selecione **Agent merge** para iniciar o processo.
+3. Selecione **Agent Merge**. O botão mudará para **Agent Merge**.
+4. Selecione o botão **Agent Merge** para iniciar o processo. Selecionar a opção no menu suspenso, por si só, não inicia o processo.
 
 O processo do Agent Merge começa. Ele vai:
 
@@ -47,8 +47,16 @@ O processo do Agent Merge começa. Ele vai:
 
 Vamos permitir que o Agent Merge também faça o merge do PR quando tudo for concluído com sucesso!
 
-5. Selecione o menu suspenso ao lado de **Agent merge**.
-6. Confirme se há uma marca ao lado de **Merge pull request**.
+5. Revise o diff do PR e as evidências de verificação antes de conceder permissão de merge.
+6. Selecione o menu suspenso ao lado de **Agent Merge**.
+7. Confirme se há uma marca ao lado de **Merge pull request**.
+8. Peça explicitamente ao agente que faça o merge:
+
+    ```plaintext
+    Merge the PR once all required checks and approvals pass. Do not bypass repository protections.
+    ```
+
+9. Acompanhe o progresso e resolva os bloqueios informados. Confirme se o status do PR é **Merged** antes de continuar; a permissão de merge habilitada ou um agente em execução não confirma que o merge foi concluído.
 
 
 > [!IMPORTANT]
@@ -59,8 +67,8 @@ Vamos permitir que o Agent Merge também faça o merge do PR quando tudo for con
 Você automatizou várias partes do processo de desenvolvimento, incluindo a geração, o teste e a validação de código e, agora, o processo de pull request. Você:
 
 - aprendeu o que é o Agent Merge e como ele automatiza o ciclo de vida do merge.
-- examinou o PR completo do recurso e as evidências de verificação.
-- autorizou o Agent Merge somente após a revisão e confirmou que o PR foi integrado.
+- inspecionou o PR completo do recurso e as evidências de verificação.
+- autorizou o Agent Merge somente depois da revisão e confirmou se o PR foi integrado.
 
 Em seguida, você [usará um canvas existente e criará um canvas de triagem][next-lesson] para explorar uma forma mais completa de examinar, planejar e visualizar o trabalho com o agente.
 

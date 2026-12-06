@@ -1,6 +1,7 @@
 ---
 slug: ja-jp/real-world-development/vscode
-title: "VS Code"
+title: "Visual Studio Code"
+description: "Visual Studio Code と GitHub Codespaces で GitHub Copilot を使い、エージェントモード、MCP、カスタムエージェントを活用します。"
 authors:
   - geektrainer
 lastUpdated: 2026-06-30
